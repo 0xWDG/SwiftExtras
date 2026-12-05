@@ -29,7 +29,7 @@ public struct CompatableArrangementview<Primary: View, Secondary: View>: View {
 
     public var body: some View {
 #if os(iOS) && canImport(SwiftUI, _version: 8.0.85)
-        if #available(iOS 27.1, *) {
+        if #available(iOS 27.1, macOS 27.1, *) {
             ArrangementView {
                 primary
             } secondary: {
