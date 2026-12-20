@@ -103,7 +103,7 @@ extension View {
             }
         }
 #else
-        if #available(iOS 27, *) {
+        if #available(iOS 27.0, watchOS 27.0, tvOS 27.0, *) {
             self
                 .fullScreenCover(isPresented: isPresented) {
                     HighlightView(isPresented: isPresented, group: group)

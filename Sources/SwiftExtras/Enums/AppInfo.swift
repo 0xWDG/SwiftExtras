@@ -235,6 +235,7 @@ public enum AppInfo {
     /// Get the AppStore information of the application
     /// - Parameter forceRefresh: forced refresh?
     /// - Returns: AppStore information
+    @available(*, deprecated, message: "This is deprecated and may be removed in future versions.")
     public static func appStoreInfo(_ forceRefresh: Bool = false) async -> SEAppInfoAppStoreInfo? {
 #if os(macOS) || os(iOS)
         let decoder = JSONDecoder()
@@ -269,6 +270,7 @@ public enum AppInfo {
 
     /// Get the Review URL of the application
     /// - Returns: URL of the review page in the AppStore
+    @available(*, deprecated, message: "This is deprecated and may be removed in future versions.")
     public static var reviewURL: URL? {
         get async {
             if let identifier = await AppInfo.appStoreInfo()?.results.first?.trackId,
@@ -283,6 +285,7 @@ public enum AppInfo {
 
     /// Open the AppStore Page for the current app
     /// - Returns: URL of the review page in the AppStore
+    @available(*, deprecated, message: "This is deprecated and may be removed in future versions.")
     @discardableResult
     public static func openAppStorePage() async -> Bool {
         if let identifier = await AppInfo.appStoreInfo()?.results.first?.trackId,
@@ -295,6 +298,7 @@ public enum AppInfo {
 
     /// Get the URL of the developer page in the AppStore
     /// - Returns: URL of the developer page in the AppStore
+    @available(*, deprecated, message: "This is deprecated and may be removed in future versions.")
     public static var developerURL: URL? {
         get async {
             if let identifier = await AppInfo.appStoreInfo()?.results.first?.artistId,
@@ -308,6 +312,7 @@ public enum AppInfo {
 
     /// Is this the latest version of the app?
     /// - Returns: Boolean indicating if this is the current version
+    @available(*, deprecated, message: "This is deprecated and may be removed in future versions.")
     public static var updateAvailable: Bool {
         get async {
             if let version = await AppInfo.appStoreInfo(true)?.results.first?.version {
@@ -320,6 +325,7 @@ public enum AppInfo {
     }
 
     /// get the latest version on the appstore
+    @available(*, deprecated, message: "This is deprecated and may be removed in future versions.")
     public static var appStoreVersion: String {
         get async {
             await AppInfo.appStoreInfo()?.results.first?.version ?? "Unknown"
