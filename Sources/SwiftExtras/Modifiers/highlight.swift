@@ -110,7 +110,7 @@ extension View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .ignoresSafeArea()
                         .presentationBackground(.clear)
-#if os(iOS)
+#if os(iOS) && compiler(>=6.4)
                         .navigationTransition(.crossFade)
 #endif
                 }
